@@ -1,9 +1,10 @@
-console.log("JS loaded");
+// console.log("JS loaded");
 
 const amountInput = document.getElementById("amount");
 const currencyToSelect = document.getElementById("currency-to");
 const button = document.getElementById("convert");
 const outputContainer = document.getElementById("output");
+const historyList = document.getElementById("history");
 
 button.addEventListener(`click`, convertCurrency);
 
@@ -19,5 +20,10 @@ function convertCurrency() {
         activeCurrencyRate = 0.8626;
     }
 
-    outputContainer.innerHTML = amountInput.value * activeCurrencyRate;
+    let outputText = amountInput.value * activeCurrencyRate;
+    outputContainer.innerHTML = outputText;
+
+    const historyListItem = document.createElement('li');
+    historyListItem.innerHTML =  `${amountInput.value} EUR = ${outputText} ${currencyToSelect.value}`;
+    historyList.appendChild(historyListItem);
 };
